@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es" data-wait>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>caraballour</title>
+<link rel="icon" href="favicon.ico">
+<style>
+@font-face{font-family:'Pinyon Script';src:url('PinyonScript.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('HankenGrotesk-Light.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('HankenGrotesk-LightItalic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+/* text font: Instrument Sans (free, OFL) = closest free match to Cargo's 'Favorit' (~90% same letter shapes, same width; measured 2026-11-15) */
+@font-face{font-family:'Instrument Sans';src:url('fonts/InstrumentSans.woff2') format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';src:url('fonts/InstrumentSans-ext.woff2') format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';src:url('fonts/InstrumentSans-Italic.woff2') format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';src:url('fonts/InstrumentSans-Italic-ext.woff2') format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* text sizes copied from caraballour.com (Cargo): base = 1.44% of window height on desktop, set exactly by the script below; every size is a multiple of it */
+html{font-size:1.44vh}
+*{box-sizing:border-box;margin:0}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+body{background:#f6f6f6;color:#fff;font-family:'Instrument Sans','Hanken Grotesk',sans-serif}
+html,body,a,canvas{cursor:url('cursor-paloma.png') 16 16,auto}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+a{color:#fff;text-decoration:none;text-shadow:0 0 12px rgba(0,0,0,.15)}
+.script{font-family:'Pinyon Script',cursive}
+.motto{position:fixed;z-index:2;left:0;top:5%;font-size:2.4rem;line-height:1;white-space:nowrap;pointer-events:none;will-change:transform;animation:drift 20s linear infinite}
+@keyframes drift{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+body.hold .motto{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.motto{animation:none;transform:none;left:9%}}
+.nav{position:fixed;z-index:2;top:60.4%;transform:translateY(-50%);font-style:italic;letter-spacing:.098em;text-transform:uppercase;font-size:1.2rem;line-height:1.2}
+#about{left:15%}#projects{right:15%}
+footer{position:fixed;z-index:2;bottom:5.2%;left:0;right:0;text-align:center}
+footer .script{font-size:2.58rem;line-height:1;margin-bottom:.55rem}
+.gap{margin-left:.45em}   /* room between the o and the first symbol (Laura 2026-12-15) */
+.star{font-size:.625em}.sym{font-size:.593em}
+footer p:last-child{letter-spacing:.098em;font-size:1.2rem;line-height:1.2}
+a:focus-visible,button:focus-visible{outline:1px solid #fff;outline-offset:4px}
+
+/* ===== Projects / Gallery works / Fashion worlds: all on this one page (Laura 2026-12-10), see source/menu.js ===== */
+/* the home texts fade away when you leave home */
+.motto,.nav,footer{transition:opacity .45s ease,visibility 0s}
+body.away .motto,body.away .nav,body.away footer{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
+/* back button, top left */
+#back{position:fixed;z-index:5;left:max(14px,1.6vw);top:max(14px,2.4vh);display:flex;align-items:center;gap:.55em;padding:.4em .4em .4em 0;border:0;background:none;
+  color:#fff;font:normal 1.2rem/1 'Instrument Sans','Hanken Grotesk',sans-serif;letter-spacing:.098em;text-transform:uppercase;
+  cursor:url('cursor-paloma.png') 16 16,pointer;opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity .4s,transform .4s,visibility 0s .4s}
+#back::before{content:'';width:.55em;height:.55em;border:solid #fff;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+#back:hover{opacity:.7 !important}
+body.away #back{opacity:1;visibility:visible;transform:none;transition:opacity .5s .3s,transform .5s .3s}
+.view{position:fixed;inset:0;z-index:3;opacity:0;visibility:hidden;transition:opacity .35s ease,transform .5s ease,visibility 0s .5s}
+.view.on{opacity:1;visibility:visible;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),visibility 0s}
+/* Projects: two halves = two doors, each name sits across its model */
+.door{text-shadow:none;position:absolute;top:0;bottom:0;width:50%}
+#d-gallery{left:0}#d-fashion{right:0}
+.door span{position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);white-space:nowrap;font-size:1.05rem;text-shadow:none;transition:letter-spacing .4s}
+body.away .home-gui{display:none !important}
+.door:hover span,.door:focus-visible span{letter-spacing:.06em}
+#d-fashion span{left:46%}
+@media (max-aspect-ratio:1/1){.door span{left:52%}#d-fashion span{left:48%}}
+/* the two sections zoom into frame */
+.sheet{overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;background:rgba(62,68,84,.2);transform:scale(.93);font-size:1.05rem;line-height:1.55}
+.sheet.on{transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+.sheet.on .rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + .1s)}
+/* Gallery works: title + the row of seven squares (phones: two columns) */
+#v-gallery .inner{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:84px 3vw 48px}
+.heading{text-align:center;font-size:2.07rem;line-height:1;margin-bottom:3rem;white-space:nowrap}
+.works{display:flex;flex-wrap:wrap;justify-content:center;gap:2.4rem;align-items:flex-start}
+.works a{width:calc((100% - 6 * 2.4rem) / 7);min-width:110px;text-shadow:0 0 10px rgba(0,0,0,.35)}
+.works .pic{display:block;overflow:hidden;margin-bottom:.5em}
+.works img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.works a:hover img,.works a:focus-visible img{transform:scale(1.08)}
+.works .cap{display:block;text-align:center}
+/* Fashion worlds: logo, then each world with its four pictures */
+#v-fashion .inner{font-size:var(--body,1.05rem);padding:76px 16px 48px;display:flex;flex-direction:column;gap:32px;text-shadow:none}
+.logo{display:block;width:11rem;height:auto;margin:-40px auto 0}
+#v-fashion a,#v-fashion .world *{text-shadow:none}   /* no shadow on any text in Fashion worlds (Laura 2026-12-15) */
+.world .title{display:block;font-weight:700;text-transform:uppercase}
+.world .text{display:block}
+.world .text a{text-decoration:underline;text-underline-offset:2px}
+.play{display:table;margin:8px 0 12px;padding:2px 16px;border-radius:3px;font-weight:700;color:#55575c;border:1px solid #a9acb2;text-shadow:none;
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.18);background:linear-gradient(180deg,#fbfbfc 0%,#d6d8dc 45%,#b4b7bd 55%,#e4e6e9 100%)}
+.play:hover,.play:focus-visible{filter:brightness(1.07)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+@media (max-width:600px){
+  .sheet{font-size:max(1.05rem,3.4vw)}
+  #back{font-size:max(1.2rem,3.4vw)}
+  .door span{font-size:max(1.05rem,3.4vw)}
+  .heading{font-size:7.4vw;margin-bottom:1.6rem}
+  #v-gallery .inner{justify-content:flex-start;padding:76px 8px 40px}
+  .works{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}
+  .works a{width:auto;min-width:0}
+  .works img{aspect-ratio:16/9}
+  .works img[src*="poster-final"]{object-position:50% 87%}
+  .works img[src*="Sample-7"]{object-position:50% 60%}
+  .works img[src*="guardiana"]{object-position:50% 45%}
+  .works img[src*="sign-302"]{object-position:50% 45%}
+  .works img[src*="flare-2"]{object-position:50% 30%}
+  #v-fashion .inner{padding:72px 8px 40px;gap:24px}
+  .shots{gap:8px}
+}
+/* overlays (About + each project): white at 80 %, so the page shows through; close button top right (Laura 2026-12-10) */
+body.reading .motto,body.reading .nav,body.reading footer,body.reading #back{opacity:0;visibility:hidden}
+body.reading .sheet.on{opacity:0}
+#v-page{z-index:6;background:rgba(246,246,246,.8);overflow:hidden;touch-action:pan-y pinch-zoom}
+#v-page.solid{background:#f6f6f6}
+#v-page iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s}
+#v-page iframe.ready{opacity:1}
+#close{position:absolute;z-index:1;right:max(14px,1.6vw);top:max(14px,2.4vh);width:1.8em;height:1.8em;font-size:1.2rem;right:calc(max(14px,1.6vw) - .55em);padding:0;border:0;background:none;
+  cursor:url('cursor-paloma.png') 16 16,pointer;opacity:.7;transition:opacity .2s}   /* just the X, no grey circle (Laura 2026-12-15) */
+#close:hover{opacity:1}
+#close:focus-visible{outline-color:#55575c}
+#close::before,#close::after{content:'';position:absolute;left:50%;top:50%;width:1em;margin:-.75px 0 0 -.5em;height:1.5px;background:#55575c;transform:rotate(45deg)}
+#close::after{transform:rotate(-45deg)}
+#home-x{position:fixed;z-index:5;right:calc(max(14px,1.6vw) - .55em);top:max(14px,2.4vh);width:1.8em;height:1.8em;font-size:1.2rem;padding:0;border:0;background:none;cursor:url('cursor-paloma.png') 16 16,pointer;
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+body.in-section #home-x{opacity:.8;visibility:visible;transition:opacity .4s .3s}
+body.in-section #home-x:hover{opacity:1}
+#home-x::before,#home-x::after{content:'';position:absolute;left:50%;top:50%;width:1em;margin:-.75px 0 0 -.5em;height:1.5px;background:#fff;transform:rotate(45deg)}
+#home-x::after{transform:rotate(-45deg)}
+@media (max-width:600px){#back,#close,#home-x{font-size:max(1.2rem,3.4vw)}}   /* X = same size as the Back text, also on phones */
+/* previous / next project: plain chevrons at the middle of both sides, only while a project is open */
+#prev,#next{position:absolute;z-index:1;top:50%;width:48px;height:72px;margin-top:-36px;padding:0;border:0;background:none;display:none;
+  cursor:url('cursor-paloma.png') 16 16,pointer;opacity:.55;transition:opacity .2s}
+#prev{left:max(6px,1vw)}#next{right:max(6px,1vw)}
+body.project-open #prev,body.project-open #next{display:block}
+#prev:hover,#next:hover,#prev:focus-visible,#next:focus-visible{opacity:1}
+#prev::before,#next::before{content:'';position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border:solid #55575c;border-width:0 0 2px 2px;filter:drop-shadow(0 0 3px rgba(255,255,255,.9));transform:translateX(3px) rotate(45deg)}
+#next::before{transform:translateX(-3px) rotate(-135deg)}
+@media (max-width:600px){#prev,#next{width:34px}#prev{left:0}#next{right:0}}
+@media (prefers-reduced-motion:reduce){.view,.view.on,.sheet.on .rise{transition:opacity .3s;animation:none;transform:none}}
+</style>
+<!-- visitor stats (GoatCounter, no cookies) -->
+<script data-goatcounter="https://caraballour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>html{background:#f6f6f6}body{opacity:0;transition:opacity .8s ease}body.shown{opacity:1}</style>
+<!-- start downloading the big 3D files straight away (packed copies, see source/packed.js) -->
+<link rel="preload" href="sky.hdr.gz" as="fetch" crossorigin>
+<link rel="preload" href="blender/scene.glb.gz" as="fetch" crossorigin>
+<link rel="preload" href="blender/hair.packed.gz?v=12" as="fetch" crossorigin>
+<script src="reveal.js?v=3"></script>   <!-- white, then fade in: same on every page (Laura 2026-12-07) -->
+<noscript><style>body{opacity:1 !important}</style></noscript>
+</head>
+<body>
+<p class="motto script"><span class="star">☆</span>Mantén el ojo en la intención <span class="star">☆</span></p>
+<a class="nav" id="about" href="about.html" data-view="about">About</a>
+<a class="nav" id="projects" href="#projects" data-view="projects">Projects</a>
+
+<button id="back" type="button">Back</button>
+<!-- X in Gallery works + Fashion worlds: straight to the home page (Laura 2026-12-15) -->
+<button id="home-x" type="button" aria-label="Home" data-view="home"></button>
+
+<!-- overlay for About and each project: lies on top of the page (the frame with that page is added by source/menu.js) -->
+<section class="view" id="v-page">
+  <button id="close" type="button" aria-label="Close"></button>
+  <button id="prev" type="button" aria-label="Previous project"></button>
+  <button id="next" type="button" aria-label="Next project"></button>
+</section>
+
+<!-- Projects: the two glass models are drawn in the 3D scene; these are their names + click areas -->
+<nav class="view" id="doors" aria-label="Projects">
+  <a class="door" id="d-gallery" href="#gallery" data-view="gallery"><span>Gallery works</span></a>
+  <a class="door" id="d-fashion" href="#fashion" data-view="fashion"><span>Fashion worlds</span></a>
+</nav>
+
+<section class="view sheet" id="v-gallery" aria-label="Gallery works">
+  <div class="inner">
+    <p class="heading script">*ੈ✩·₊˚༺☆ Caraballour ☆༻*ੈ✩·₊˚.</p>
+    <div class="works">
+      <a class="rise" style="--i:0" href="dejeme-aqui.html" data-view="dejeme-aqui"><span class="pic"><img data-src="media/thumb/poster-final-G24756.jpg" alt="" width="540" height="540" decoding="async"></span><span class="cap">Déjeme aquí</span></a>
+      <a class="rise" style="--i:1" href="contemplation.html" data-view="contemplation"><span class="pic"><img data-src="media/thumb/contemplation-X24771.jpg" alt="" width="540" height="540" decoding="async"></span><span class="cap">Contemplation</span></a>
+      <a class="rise" style="--i:2" href="samsara.html" data-view="samsara"><span class="pic"><img data-src="media/thumb/samsara-P24755.jpg" alt="" width="540" height="540" decoding="async"></span><span class="cap">Samsara</span></a>
+      <a class="rise" style="--i:3" href="no-me-demoro.html" data-view="no-me-demoro"><span class="pic"><img data-src="media/thumb/Sample-7-L24460.jpg" alt="" width="540" height="540" decoding="async"></span><span class="cap">No me demoro</span></a>
+      <a class="rise" style="--i:4" href="flare.html" data-view="flare"><span class="pic"><img data-src="media/thumb/flare-2-E24762.jpg" alt="" width="540" height="540" decoding="async"></span><span class="cap">Flare</span></a>
+      <a class="rise" style="--i:5" href="guardiana.html" data-view="guardiana"><span class="pic"><img data-src="media/thumb/guardiana-Y24755.jpg" alt="" width="540" height="540" decoding="async"></span><span class="cap">Guardiana</span></a>
+      <a class="rise" style="--i:6" href="i-lost-the-keys-to-apartment-302.html" data-view="i-lost-the-keys-to-apartment-302"><span class="pic"><img data-src="media/thumb/sign-302-B24764.jpg" alt="" width="540" height="540" decoding="async"></span><span class="cap">I Lost the Keys to Apartment 302</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="view sheet" id="v-fashion" aria-label="Fashion worlds">
+  <div class="inner">
+    <img class="logo rise" style="--i:0" data-src="media/web/logo-wings.png" alt="caraballour">
+
+    <div class="world rise" style="--i:1">
+      <span class="title">Idéalité</span>
+      <span class="text">World created for <a href="https://www.instagram.com/jadesimard.dsgn/" target="_blank" rel="noopener">Jade Simard</a> 2026 collection Idéalité | soundwork by <a href="https://www.instagram.com/sinjin.hawke/" target="_blank" rel="noopener">Sinjin Hawke</a> ☆໒꒱ ‧₊˚</span>
+      <a class="play" href="games/idealite-web/" target="_blank" rel="noopener" aria-label="Play Idéalité">Play in browser</a>
+      <a class="shots" href="games/idealite-web/" target="_blank" rel="noopener" aria-label="Play Idéalité">
+        <img data-src="media/web/world-idealite-1-1500.jpg" data-srcset="media/web/world-idealite-1-750.jpg 750w, media/web/world-idealite-1-1500.jpg 1500w" sizes="50vw" decoding="async" width="1500" height="844" alt="Idéalité: the castle">
+        <img data-src="media/web/world-idealite-tree-1500.jpg" data-srcset="media/web/world-idealite-tree-750.jpg 750w, media/web/world-idealite-tree-1500.jpg 1500w" sizes="50vw" decoding="async" width="1500" height="844" alt="Idéalité: the blossom tree and the axe">
+        <img data-src="media/web/world-idealite-black-1500.jpg" data-srcset="media/web/world-idealite-black-750.jpg 750w, media/web/world-idealite-black-1500.jpg 1500w" sizes="50vw" decoding="async" width="1500" height="844" alt="Idéalité: the twisted black tree">
+        <img data-src="media/web/world-idealite-float-1500.jpg" data-srcset="media/web/world-idealite-float-750.jpg 750w, media/web/world-idealite-float-1500.jpg 1500w" sizes="50vw" decoding="async" width="1500" height="844" alt="Idéalité: the floating trees">
+      </a>
+    </div>
+    <div class="world rise" style="--i:3">
+      <span class="title">In My Youth [IMY]</span>
+      <span class="text">World created for <a href="https://www.instagram.com/angkiriakos/" target="_blank" rel="noopener">Ang Kiriakos</a>' 2026 collection IMY | soundwork by <a href="https://www.instagram.com/sinjin.hawke/" target="_blank" rel="noopener">Sinjin Hawke</a> 𓊆ྀི❤︎𓊇ྀི</span>
+      <a class="play" href="games/in-my-youth/" target="_blank" rel="noopener" aria-label="Play In My Youth">Play in browser</a>
+      <a class="shots" href="games/in-my-youth/" target="_blank" rel="noopener" aria-label="Play In My Youth">
+        <img data-src="media/web/world-imy-1-1500.jpg" data-srcset="media/web/world-imy-1-750.jpg 750w, media/web/world-imy-1-1500.jpg 1500w" sizes="50vw" decoding="async" width="1500" height="844" alt="In My Youth: the pink house in the clouds">
+        <img data-src="media/web/world-imy-2-1500.jpg" data-srcset="media/web/world-imy-2-750.jpg 750w, media/web/world-imy-2-1500.jpg 1500w" sizes="50vw" decoding="async" width="1500" height="844" alt="In My Youth: inside the room">
+        <img data-src="media/web/world-imy-bed-1500.jpg" data-srcset="media/web/world-imy-bed-750.jpg 750w, media/web/world-imy-bed-1500.jpg 1500w" sizes="50vw" decoding="async" width="1500" height="844" alt="In My Youth: the bed">
+        <img data-src="media/web/world-imy-piano-1500.jpg" data-srcset="media/web/world-imy-piano-750.jpg 750w, media/web/world-imy-piano-1500.jpg 1500w" sizes="50vw" decoding="async" width="1500" height="844" alt="In My Youth: the piano">
+      </a>
+    </div>
+  </div>
+</section>
+<footer>
+  <p class="script">Hablamelo<span class="gap"> ༘⋆</span><span class="sym">♡⸝⊹。°˖➴</span></p>
+  <p class="links"><a href="https://www.instagram.com/caraballour/">Instagram</a> | <a href="mailto:caraballour@gmail.com">Email</a> | <a href="https://caraballour.itch.io/">Itch.io</a></p>
+</footer>
+
+<script>
+// same base size rule as the live site: desktop = 1.44% of height; tall/phone screens a bit smaller (fitted to caraballour.com)
+(function(){function fit(){var w=innerWidth,h=innerHeight,r=h<=w?0.0144*h:Math.min(0.0144*h*w/(0.8*w+0.2*h),0.0224*w);document.documentElement.style.fontSize=r+'px';var r2=w<=600?Math.max(r,0.034*w):r;document.documentElement.style.setProperty('--body',(1.05*r2)+'px')}fit();addEventListener('resize',fit)})();
+</script>
+<script src="app.js?v=194"></script>
+<script>
+(function(){var b=document.body,on=function(){b.classList.add('hold')},off=function(){b.classList.remove('hold')};
+addEventListener('pointerdown',on);addEventListener('pointerup',off);addEventListener('pointercancel',off);addEventListener('blur',off);})();
+</script>
+</body>
+</html>

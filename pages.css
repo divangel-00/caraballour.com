@@ -1,0 +1,164 @@
+/* About, Projects and project pages – the look of the Cargo site (caraballour.com), as plain CSS.
+   Sizes are in rem; the root size follows the window like on the home page. */
+@font-face{font-family:'Pinyon Script';src:url('PinyonScript.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('HankenGrotesk-Light.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('HankenGrotesk-LightItalic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+/* text font: Instrument Sans (free, OFL) = closest free match to Cargo's 'Favorit' (~90% same letter shapes, same width; measured 2026-11-15) */
+@font-face{font-family:'Instrument Sans';src:url('fonts/InstrumentSans.woff2') format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';src:url('fonts/InstrumentSans-ext.woff2') format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';src:url('fonts/InstrumentSans-Italic.woff2') format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';src:url('fonts/InstrumentSans-Italic-ext.woff2') format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+html{font-size:1.44vh}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f6f6f6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html,body,a,img,video{cursor:url('cursor-paloma.png') 16 16,auto}
+a{color:inherit;text-decoration:none}
+a:active,.linked:active{opacity:.7}
+
+/* page = optional picture on the left (fixed while the text scrolls) + content */
+.page{display:flex;min-height:100vh;align-items:flex-start}
+.page .backdrop{position:sticky;top:0;width:var(--bdw,50%);height:100vh;flex:none;overflow:hidden}
+.bd-media{display:block;width:100%;height:100%}
+.page-content{flex:1;min-width:0;padding:2rem;text-align:center}
+.page:not(.split) .page-content{min-height:100vh;display:flex;flex-direction:column;justify-content:center}   /* Projects: content in the middle of the screen */
+
+/* Cargo text styles */
+bodycopy{display:block;font-family:'Sorts Mill Goudy',serif;font-size:1.4rem;font-weight:400;line-height:1.2;letter-spacing:.05em;color:rgba(91,255,22,.85);--base:1.4rem}
+.unifraktur{--base:3rem;font-family:'Pinyon Script',cursive;font-size:3rem;font-weight:400;line-height:1;color:#979797;letter-spacing:0;display:block}
+.body-text{--base:1.05rem;font-family:'Instrument Sans','Hanken Grotesk',sans-serif;font-size:1.05rem;font-weight:400;line-height:1.55;color:#979797;letter-spacing:0;display:block}
+.letra{--base:1.2rem;font-family:'Instrument Sans','Hanken Grotesk',sans-serif;font-size:1.2rem;font-weight:400;line-height:1.2;letter-spacing:.098em;color:#eaeaea;display:inline-block}
+.caption{--base:1.1rem;font-family:'Sorts Mill Goudy',serif;font-size:1.1rem;line-height:1.3;letter-spacing:.05em;color:rgba(0,0,0,.85);display:block}
+/* Cargo's --font-scale = a multiple of the text style's own size (not of the parent) */
+[style*="--font-scale"]{font-size:calc(var(--font-scale) * var(--base))}
+.body-text a,.unifraktur a{color:inherit}
+
+/* columns */
+column-set{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter,2rem);align-items:start}
+column-unit{display:block;grid-column:span var(--span,4);min-width:0}
+
+/* pictures and videos */
+media-item{display:inline-block;vertical-align:top;max-width:100%;width:100%}
+media-item img,media-item video{display:block;width:100%;height:auto}
+media-item>.embed{position:relative;width:100%;padding-top:56.25%}
+media-item>.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+media-item.zoomable>img{cursor:zoom-in}
+media-item .caption,media-item figcaption{margin-top:.5em}
+
+/* moving text lines and bouncing pictures */
+marquee-set{display:block;position:relative;overflow:hidden;white-space:nowrap;width:100%}
+marquee-set>.track{display:inline-block;will-change:transform;animation:mq var(--dur,20s) linear infinite}
+marquee-set>.track>*{display:inline-block}
+marquee-set[data-dir="right"]>.track{animation-name:mqr}
+@keyframes mq{from{transform:translateX(var(--w))}to{transform:translateX(-100%)}}
+@keyframes mqr{from{transform:translateX(-100%)}to{transform:translateX(var(--w))}}
+marquee-set[behavior="bounce"]{height:var(--bh,56vh)}
+marquee-set[behavior="bounce"]>.track{position:absolute;left:0;top:0;animation:bx var(--dx,7s) linear infinite alternate,by var(--dy,5.3s) linear infinite alternate}
+@keyframes bx{from{left:0}to{left:calc(100% - var(--iw,30%))}}
+@keyframes by{from{top:0}to{top:calc(100% - var(--ih,30%))}}
+[data-spin]{display:inline-block;animation:spin var(--spin,6s) linear infinite}
+[data-spin="-1"]{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){marquee-set>.track,[data-spin]{animation:none}}
+
+/* Projects: thumbnails in rows */
+gallery-justify{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gutter,2.4rem);margin:0 auto;width:100%}   /* full width like the live site: all 7 in one row on desktop (Laura 2026-12-06) */
+gallery-justify>media-item{width:var(--thumb,12%)}   /* 12% of the content width, like Cargo (measured: 167 px at 1440) */
+gallery-justify>media-item>a>img{aspect-ratio:1/1;object-fit:cover;width:100%;height:auto;display:block}
+gallery-justify .caption{margin-bottom:2em;text-align:center}
+
+/* slideshow (I lost the keys…) */
+gallery-slideshow{display:block;position:relative;height:var(--sh,38rem);margin:0 auto}
+gallery-slideshow>media-item{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity var(--fade,.5s)}
+gallery-slideshow>media-item.on{opacity:1}
+gallery-slideshow>media-item>img{width:100%;height:100%;object-fit:contain}
+
+/* click a picture to see it big */
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(246,246,246,.96);display:flex;align-items:center;justify-content:center;padding:3rem;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* phones: picture on top, text below; columns stack (unless Cargo said not to) */
+@media (max-width:600px){
+  .page.split{flex-direction:column}
+  .page.split .backdrop{position:relative;width:100%;height:55vh}
+  .page-content{padding:1.2rem}
+  column-set:not([mobile-stack="false"]){grid-template-columns:1fr}
+  column-set:not([mobile-stack="false"])>column-unit{grid-column:1/-1}
+  column-set:not([mobile-stack="false"])>column-unit:empty{display:none}
+  gallery-justify{gap:var(--mgutter,6rem 0)}
+  gallery-justify>media-item{width:var(--mthumb,44%)}
+  media-item[scale]:not(gallery-justify>media-item){width:100%!important}
+}
+/* Laura 2026-12-07: 'Back to were I was' + 'Take me home' (the only moving lines on the site) in the BODY font instead of Pinyon Script.
+   --base 2rem -> words 1.2rem (same as the menu labels), stars 0.9-1rem; normal line height so the stars aren't cut off at the top
+   (Cargo's line-height .5 + the marquee's overflow:hidden chopped them) */
+marquee-set:not([behavior="bounce"]) a.unifraktur{--base:1.75rem;font-family:'Instrument Sans','Hanken Grotesk',sans-serif;font-style:normal;line-height:1.5 !important;padding:.15em 0}
+marquee-set:not([behavior="bounce"]) a.unifraktur *{line-height:1.5 !important}
+/* Laura 2026-12-07: the two lines half as far apart (space between the words 28 -> 14 px at 1440x900): the <br /> between them is skipped */
+marquee-set:not([behavior="bounce"]) + br{display:none}
+marquee-set:not([behavior="bounce"]) + br + marquee-set{margin-top:.15rem}
+/* Laura 2026-12-07: the spinning stars swung toward the words - with line-height 1.5 their box was taller than the star, so they turned around a point off the star.
+   Box = the star itself (line-height 1), turning around its middle */
+marquee-set:not([behavior="bounce"]) a.unifraktur [data-spin]{line-height:1 !important;vertical-align:middle;transform-origin:50% 50%}
+/* Laura 2026-12-07: body text justified on the 7 project pages (the pages listed in Gallery works; body class 'project' from build_pages.py).
+   Cargo's inline 'text-align: left' is overridden; the centred credit lines stay centred */
+body.project .body-text,body.project .body-text [style*="text-align: left"]{text-align:justify !important}
+/* ...but the '[ ... ]' label line under the title and RAZA's logo stay centred (Laura 2026-12-07) */
+body.project .label-line{display:inline-block;width:100%;text-align:center !important}
+body.project media-item[data-src*="Clean-Logos"]{display:block;margin-left:auto;margin-right:auto}
+/* I lost the keys (Laura 2026-12-07): text as wide as the slideshow pictures below it (38rem tall x 3:2 = 57rem), centred */
+column-set.text-as-wide-as-pictures{display:block}
+column-set.text-as-wide-as-pictures>column-unit:not([slot="1"]){display:none}
+column-set.text-as-wide-as-pictures>column-unit[slot="1"]{width:57rem;max-width:100%;margin:0 auto}
+/* Laura 2026-12-07: previous / next arrows = rounded chevrons like her picture, the size of the old arrows (they were .78em long):
+   .78em tall, thick round stroke, in the link's own grey; padding = a bigger click area (masked out, so it stays invisible) */
+.chev{display:inline-block;box-sizing:content-box;width:.44em;height:.78em;padding:.3em .35em;margin:-.3em -.35em;vertical-align:-.03em;overflow:hidden;text-indent:300%;white-space:nowrap;background-color:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 18'%3E%3Cpath d='M7.8 2 L2.4 9 L7.8 16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat content-box;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 18'%3E%3Cpath d='M7.8 2 L2.4 9 L7.8 16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat content-box}
+.chev[data-dir="r"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 18'%3E%3Cpath d='M2.2 2 L7.6 9 L2.2 16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 18'%3E%3Cpath d='M2.2 2 L7.6 9 L2.2 16' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* I lost the keys (Laura 2026-12-07): the poems + photo row as wide as the slideshow pictures too (57rem), centred */
+column-set.as-wide-as-pictures{width:57rem;max-width:100%;margin-left:auto;margin-right:auto}
+/* ...poems keep normal (left) lines, not justified - a wrapped poem line was stretched */
+body.project column-set.as-wide-as-pictures .body-text,body.project column-set.as-wide-as-pictures .body-text *{text-align:left !important}
+/* project titles: when a title is wider than its column (phones) it spills out evenly on both sides instead of only to the right */
+body.project column-set:has(.chev)>column-unit:not(:has(.chev)){display:flex;justify-content:center;text-align:center}
+/* pictures inside the justified project text: one centred line per run of pictures (pages.js wraps them) */
+body.project .media-row{display:inline-block;width:100%;text-align:center !important}
+/* small section headings (Design Process, Fabrication, Community Engagement, Concept Design) centred (Laura 2026-12-07) */
+body.project .heading-line{display:inline-block;width:100%;text-align:center !important}
+/* every page: white while loading, then fades in (site/reveal.js adds body.shown; Laura 2026-12-07) */
+html{background:#f6f6f6}
+body{opacity:0;transition:opacity .8s ease}
+body.shown{opacity:1}
+/* credits right under their photos / videos (Laura 2026-12-07) */
+body.project .credit-line{display:block;text-align:center !important;margin-top:.15rem}
+/* section headings upright, not italic (Laura 2026-12-07) */
+body.project .heading-line{font-style:normal}
+/* 'Exhibitions:' on Déjeme aquí in bold (Laura 2026-12-07) */
+body.project .bold-line{font-weight:700}
+/* 'Back to were I was' + 'Take me home' in the same grey as the body text (Laura 2026-12-07; were 105 / 89 = darker). The Projects menu's white lines are left white */
+marquee-set:not([behavior="bounce"]) a.unifraktur:not([style*="#fff"]),marquee-set:not([behavior="bounce"]) a.unifraktur:not([style*="#fff"]) *{color:rgb(151,151,151) !important}
+/* About: the whole picture shows, bottom included (Laura 2026-12-07). The photo is 4:5, so the left side is never wider than 0.8 x the window height
+   (wider windows give the extra room to the text); on phones the picture box has the photo's own shape */
+body.about .page.split .backdrop{width:min(var(--bdw,50%),80vh)}
+@media (max-width:600px){body.about .page.split .backdrop{width:100%;height:125vw}}
+/* About text justified (Laura 2026-12-07); lines that end with a line break (the lists) stay left by themselves */
+body.about bodycopy [style*="text-align: left"]{text-align:justify !important}
+/* Laura 2026-12-09: the big 'Caraballour' title (About + Gallery works) stays on ONE line on phones */
+@media (max-width:600px){body.about bodycopy>span.unifraktur,body.gallery-works bodycopy>span.unifraktur{--base:7.4vw;font-size:7.4vw;white-space:nowrap}}
+/* Laura 2026-12-09: Gallery works ON PHONES = the same grid as Fashion worlds: two columns of 16:9 pictures, 8 px margins and gaps.
+   Computers keep the original row of small squares (Laura 2026-12-10). object-position picks which part of each square picture stays visible. */
+@media (max-width:600px){
+  body.gallery-works .page-content{padding-left:8px;padding-right:8px}
+  body.gallery-works gallery-justify{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  body.gallery-works gallery-justify>media-item{width:auto;margin:0;min-width:0}
+  body.gallery-works gallery-justify>media-item>a>img{aspect-ratio:16/9}
+  body.gallery-works gallery-justify .caption{margin:6px 0 0}
+  body.gallery-works img[src*="poster-final"]{object-position:50% 87%}
+  body.gallery-works img[src*="Sample-7"]{object-position:50% 60%}
+  body.gallery-works img[src*="guardiana"]{object-position:50% 45%}
+  body.gallery-works img[src*="sign-302"]{object-position:50% 45%}
+  body.gallery-works img[src*="flare-2"]{object-position:50% 30%}
+}
+/* About / a project opened as an overlay on the home page: no white of its own (the overlay is white at 80 %), no loading fade */
+html.in-overlay,html.in-overlay body{background:transparent}
+html.in-overlay body{opacity:1;transition:none}
