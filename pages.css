@@ -120,7 +120,7 @@ column-set.as-wide-as-pictures{width:57rem;max-width:100%;margin-left:auto;margi
 /* ...poems keep normal (left) lines, not justified - a wrapped poem line was stretched */
 body.project column-set.as-wide-as-pictures .body-text,body.project column-set.as-wide-as-pictures .body-text *{text-align:left !important}
 /* project titles: when a title is wider than its column (phones) it spills out evenly on both sides instead of only to the right */
-body.project column-set:has(.chev)>column-unit:not(:has(.chev)){display:flex;justify-content:center;text-align:center}
+body.project column-set[data-title-row]>column-unit{display:flex;justify-content:center;text-align:center}
 /* pictures inside the justified project text: one centred line per run of pictures (pages.js wraps them) */
 body.project .media-row{display:inline-block;width:100%;text-align:center !important}
 /* small section headings (Design Process, Fabrication, Community Engagement, Concept Design) centred (Laura 2026-12-07) */

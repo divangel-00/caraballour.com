@@ -102,10 +102,9 @@ document.addEventListener('click', e => {
 // (on some pages Cargo's text column starts one grid column in, so its middle is right of the page middle)
 (function () {
   if (!document.body.classList.contains('project')) return;
-  const chev = document.querySelector('.chev'), label = document.querySelector('.label-line');
-  if (!chev || !label) return;
-  const row = chev.closest('column-set');
-  const title = [...row.children].find(u => !u.querySelector('.chev') && u.textContent.trim());
+  const row = document.querySelector('[data-title-row]'), label = document.querySelector('.label-line');
+  if (!row || !label) return;
+  const title = [...row.children].find(u => u.textContent.trim());
   const text = label.closest('column-unit') || label.parentElement;
   if (!title || !text) return;
   const fit = () => {
