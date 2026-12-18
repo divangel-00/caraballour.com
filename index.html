@@ -74,6 +74,8 @@ body.away .home-gui{display:none !important}
 /* Fashion worlds: logo, then each world with its four pictures */
 #v-fashion .inner{font-size:var(--body,1.05rem);padding:76px 16px 48px;display:flex;flex-direction:column;gap:32px;text-shadow:none}
 .logo{display:block;width:11rem;height:auto;margin:-40px auto 0}
+.handle{display:block;width:max-content;margin:-20px auto 0;color:#fff;text-decoration:none;letter-spacing:.098em}
+.handle:hover,.handle:focus-visible{text-decoration:underline;text-underline-offset:3px}
 #v-fashion a,#v-fashion .world *{text-shadow:none}   /* no shadow on any text in Fashion worlds (Laura 2026-12-15) */
 .world .title{display:block;font-weight:700;text-transform:uppercase}
 .world .text{display:block}
@@ -87,7 +89,7 @@ body.away .home-gui{display:none !important}
   .sheet{font-size:max(1.05rem,3.4vw)}
   #back{font-size:max(1.2rem,3.4vw)}
   .door span{font-size:max(1.05rem,3.4vw)}
-  .heading{font-size:7.4vw;margin-bottom:1.6rem}
+  .heading{font-size:min(7.4vw,calc((100vw - 16px) / 14.8));margin-bottom:1.6rem}
   #v-gallery .inner{justify-content:flex-start;padding:76px 8px 40px}
   .works{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}
   .works a{width:auto;min-width:0}
@@ -181,6 +183,7 @@ body.project-open #prev,body.project-open #next{display:block}
 <section class="view sheet" id="v-fashion" aria-label="Fashion worlds">
   <div class="inner">
     <img class="logo rise" style="--i:0" data-src="media/web/logo-wings.png" alt="caraballour">
+    <a class="handle rise" style="--i:0" href="https://www.instagram.com/caraballour/" target="_blank" rel="noopener">@caraballour</a>
 
     <div class="world rise" style="--i:1">
       <span class="title">Idéalité</span>
@@ -215,7 +218,7 @@ body.project-open #prev,body.project-open #next{display:block}
 // same base size rule as the live site: desktop = 1.44% of height; tall/phone screens a bit smaller (fitted to caraballour.com)
 (function(){function fit(){var w=innerWidth,h=innerHeight,r=h<=w?0.0144*h:Math.min(0.0144*h*w/(0.8*w+0.2*h),0.0224*w);document.documentElement.style.fontSize=r+'px';var r2=w<=600?Math.max(r,0.034*w):r;document.documentElement.style.setProperty('--body',(1.05*r2)+'px')}fit();addEventListener('resize',fit)})();
 </script>
-<script src="app.js?v=206"></script>
+<script src="app.js?v=207"></script>
 <script>
 (function(){var b=document.body,on=function(){b.classList.add('hold')},off=function(){b.classList.remove('hold')};
 addEventListener('pointerdown',on);addEventListener('pointerup',off);addEventListener('pointercancel',off);addEventListener('blur',off);})();
