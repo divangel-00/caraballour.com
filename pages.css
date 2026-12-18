@@ -184,3 +184,19 @@ body.p-déjame-aquí [data-title-row] .unifraktur{white-space:nowrap}
 body.p-i-lost-the-key-to-apartment-302 [data-title-row] span{white-space:nowrap}
 @media (max-width:600px){body.p-i-lost-the-key-to-apartment-302 [data-title-row] .t1,body.p-i-lost-the-key-to-apartment-302 [data-title-row] .t2{display:block}}
 body.p-i-lost-the-key-to-apartment-302 media-item[data-src*="Clean-Logos"]{width:50%!important}
+
+/* Laura 2026-12-18 (phones): Contemplation - the 'Installation date ...' lines flush left; gap between the last bullet (Eyes on the street) and the photos halved (visible gap incl. the picture box's empty band: 184 -> 92 px at 375 wide) */
+@media (max-width:600px){
+  body.p-contemplation .meta-block{display:block;text-align:left!important}
+  body.p-contemplation gallery-slideshow{margin-top:-7.2rem}
+}
+
+/* Laura 2026-12-18 (phones): I lost the keys - the picture box is as tall as its picture (3:2), so no empty bands above (Exhibition line) and below (poem) the photos */
+@media (max-width:600px){
+  body.p-i-lost-the-key-to-apartment-302 gallery-slideshow{height:auto;aspect-ratio:3/2;width:100%}
+  /* ...and the blank lines + empty spacer row between the photos and the poems are gone */
+  body.p-i-lost-the-key-to-apartment-302 gallery-slideshow+br,
+  body.p-i-lost-the-key-to-apartment-302 gallery-slideshow+br+column-set,
+  body.p-i-lost-the-key-to-apartment-302 gallery-slideshow+br+column-set+br,
+  body.p-i-lost-the-key-to-apartment-302 gallery-slideshow+br+column-set+br+br{display:none}
+}
