@@ -141,3 +141,19 @@ document.addEventListener('click', e => {
   };
   fit(); addEventListener('resize', fit); addEventListener('load', fit);
 })();
+
+/* the cycling left side (Samsara): picture for 5 s, then the video fades in and plays once, then back to the picture */
+(function () {
+  const box = document.querySelector('[data-cycle]'); if (!box) return;
+  const v = box.querySelector('video'); if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let timer = 0;
+  const toPicture = () => { box.classList.remove('on-video'); clearTimeout(timer); timer = setTimeout(toVideo, 5000); };
+  const toVideo = () => {
+    try { v.currentTime = 0; } catch (e) {}
+    const p = v.play();
+    if (p && p.catch) p.catch(toPicture);            // the browser refused to play it: stay on the picture
+    box.classList.add('on-video');
+  };
+  v.addEventListener('ended', toPicture);
+  toPicture();
+})();
