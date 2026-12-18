@@ -166,5 +166,5 @@ document.addEventListener('click', e => {
   const vids = [...document.querySelectorAll('video.bd-media[autoplay]')]; if (!vids.length) return;
   const go = () => vids.forEach(v => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
   vids.forEach(v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
-  ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(e => addEventListener(e, go, { once: true, passive: true }));
+  ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'scroll'].forEach(e => addEventListener(e, go, { once: true, passive: true }));
 })();

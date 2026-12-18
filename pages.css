@@ -168,3 +168,19 @@ html.in-overlay body{opacity:1;transition:none}
 .bd-cycle>.bd-media{position:absolute;inset:0;transition:opacity 1s ease}
 .bd-cycle>.bd-video{opacity:0}
 .bd-cycle.on-video>.bd-video{opacity:1}
+
+/* Laura 2026-12-18: no native play button on the picture videos (iPhone shows one when it refuses to autoplay; pages.js starts the video at the first tap instead) */
+video.bd-media::-webkit-media-controls,
+video.bd-media::-webkit-media-controls-start-playback-button,
+video.bd-media::-webkit-media-controls-overlay-play-button,
+video.bd-media::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0!important}
+video.bd-media{pointer-events:none}
+
+/* Laura 2026-12-18: the 'No me Demoro' title stays on ONE line (on phones its column was narrow enough to wrap it); it spills evenly, centred */
+body.p-no-me-demoro [data-title-row] .unifraktur{white-space:nowrap}
+
+/* Laura 2026-12-18: titles on phones - 'Déjeme Aquí' one line, 'I lost the keys / to apartment 302' two lines; RAZA's logo (I lost the keys) half the size */
+body.p-déjame-aquí [data-title-row] .unifraktur{white-space:nowrap}
+body.p-i-lost-the-key-to-apartment-302 [data-title-row] span{white-space:nowrap}
+@media (max-width:600px){body.p-i-lost-the-key-to-apartment-302 [data-title-row] .t1,body.p-i-lost-the-key-to-apartment-302 [data-title-row] .t2{display:block}}
+body.p-i-lost-the-key-to-apartment-302 media-item[data-src*="Clean-Logos"]{width:50%!important}

@@ -217,7 +217,7 @@ body.project-open #prev,body.project-open #next{display:block}
 // same base size rule as the live site: desktop = 1.44% of height; tall/phone screens a bit smaller (fitted to caraballour.com)
 (function(){function fit(){var w=innerWidth,h=innerHeight,r=h<=w?0.0144*h:Math.min(0.0144*h*w/(0.8*w+0.2*h),0.0224*w);document.documentElement.style.fontSize=r+'px';var r2=w<=600?Math.max(r,0.034*w):r;document.documentElement.style.setProperty('--body',(1.05*r2)+'px')}fit();addEventListener('resize',fit)})();
 </script>
-<script src="app.js?v=214"></script>
+<script src="app.js?v=215"></script>
 <script>
 (function(){var b=document.body,on=function(){b.classList.add('hold')},off=function(){b.classList.remove('hold')};
 addEventListener('pointerdown',on);addEventListener('pointerup',off);addEventListener('pointercancel',off);addEventListener('blur',off);})();
