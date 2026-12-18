@@ -10,8 +10,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:syste
 canvas{display:block;width:100%;height:100%}
 #loader,#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;z-index:2}
 #loader img{width:min(40vw,260px);animation:turn 4s linear infinite}
-/* Laura 2026-12-18: the wings turn around their vertical axis (Blender's Z) while the game loads */
-@keyframes turn{from{transform:perspective(900px) rotateY(0)}to{transform:perspective(900px) rotateY(360deg)}}
+/* Laura 2026-12-18: the wings flip around their horizontal axis (Blender's X) while the game loads */
+@keyframes turn{from{transform:perspective(900px) rotateX(0)}to{transform:perspective(900px) rotateX(360deg)}}
 @media (prefers-reduced-motion:reduce){#loader img{animation:none}}
 #track{width:min(60vw,360px);height:4px;border-radius:4px;background:#eee;margin-top:calc(20px - min(8.3vw,54px))}
 #bar{height:100%;width:0;background:#C4C5CC;border-radius:4px;transition:width .2s}
