@@ -155,5 +155,16 @@ document.addEventListener('click', e => {
     box.classList.add('on-video');
   };
   v.addEventListener('ended', toPicture);
-  toPicture();
+  /* Laura 2026-12-18: the VIDEO comes first (page starts with class on-video), then the picture 5 s, then the video again... */
+  const first = v.play();
+  if (first && first.catch) first.catch(toPicture);   // autoplay refused: show the picture, keep cycling
+  else if (v.paused) toPicture();
+})();
+
+/* backdrop videos that the browser refused to start by themselves (phones in Low Power Mode...) start at the first touch / click */
+(function () {
+  const vids = [...document.querySelectorAll('video.bd-media[autoplay]')]; if (!vids.length) return;
+  const go = () => vids.forEach(v => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+  vids.forEach(v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+  ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(e => addEventListener(e, go, { once: true, passive: true }));
 })();
